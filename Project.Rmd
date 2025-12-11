@@ -1,0 +1,788 @@
+---
+output:
+  html_document:
+    theme: flatly
+---
+
+```{r, echo=FALSE, warning=FALSE,  message=FALSE}
+library(readxl)
+library(dplyr)
+
+cols_to_remove <- c(
+  "Serving_Size_text", "Serving_Size_household", "Potassium", "Potassium_100g",
+  "Calories_text", "Total_Fat_text", "Saturated_Fat_text", "Trans_Fat_text",
+  "Cholesterol_text", "Sodium_text", "Potassium_text", "Carbohydrates_text",
+  "Protein_text", "Sugar_text", "Dietary_Fiber_text"
+)
+data_2008 <- read_excel("2008nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove))
+
+data_2010 <- read_excel("2010nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove)) 
+
+data_2012 <- read_excel("2012nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove)) 
+
+data_2013 <- read_excel("2013nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove)) 
+
+data_2014 <- read_excel("2014nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove)) 
+
+data_2015 <- read_excel("2015nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove)) 
+
+data_2016 <- read_excel("2016nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove)) 
+
+data_2017 <- read_excel("2017nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove)) 
+
+data_2018 <- read_excel("2018nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove)) 
+
+cols_to_remove_2019 <- c(
+  "serving_size_text_", "serving_size_household_", "potassium_", "potassium_100g_",
+  "calories_text_", "total_fat_text_", "saturated_fat_text_", "trans_fat_text_",
+  "cholesterol_text_", "sodium_text_", "potassium_text_", "carbohydrates_text_",
+  "protein_text_", "sugar_text_", "dietary_fiber_text_", "notes", "combo_meal_2019", "potassium_text", "potassium_100g"
+)
+
+data_2019 <- read_excel("2019nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove_2019)) %>%  # remove unwanted columns
+  rename(
+    Food_Category       = food_category,
+    Item_Name           = item_name_,
+    Item_Description    = item_description_,
+    Serving_Size        = serving_size_,
+    Serving_Size_Unit   = serving_size_unit_,
+    Calories            = calories_,
+    Total_Fat           = total_fat_,
+    Sodium              = sodium_,
+    Saturated_Fat       = saturated_fat_,
+    Trans_Fat           = trans_fat_,
+    Cholesterol         = cholesterol_,
+    Carbohydrates       = carbohydrates_,
+    Protein             = protein_,
+    Sugar               = sugar_,
+    Dietary_Fiber       = dietary_fiber_,
+    Calories_100g       = calories_100g_,
+    Total_Fat_100g      = total_fat_100g_,
+    Saturated_Fat_100g  = saturated_fat_100g_,
+    Trans_Fat_100g      = trans_fat_100g_,
+    Cholesterol_100g    = cholesterol_100g_,
+    Sodium_100g         = sodium_100g_,
+    Carbohydrates_100g  = carbohydrates_100g_,
+    Protein_100g        = protein_100g_,
+    Sugar_100g          = sugar_100g_,
+    Dietary_Fiber_100g  = dietary_fiber_100g_,
+    Kids_Meal           = kids_meal_,
+    Regional            = regional_,
+    Shareable           = shareable_,
+    Limited_Time_Offer  = limited_time_offer_
+  )
+
+cols_to_remove_2020 <- c(
+  "matched", "new_2020", "serving_size_text_2020", "serving_size_household_2020",      "potassium_2020", "potassium_100g_2020","calories_text_2020", "total_fat_text_2020", "saturated_fat_text_2020", "trans_fat_text_2020","cholesterol_text_2020", "sodium_text_2020", "potassium_text_2020", "carbohydrates_text_2020","protein_text_2020", "sugar_text_2020", "dietary_fiber_text_2020", "combo_meal_2020", "notes", "name", "f_id", "nutr_scraper", "menu_scraper", "menustat_2019_complete"
+)
+
+data_2020 <- read_excel("2020nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove_2020)) %>%  # remove unwanted columns
+  rename(
+    Menu_Item_ID = menu_item_id,
+    Restaurant = restaurant,
+    Food_Category       = food_category_2020,
+    Item_Name           = item_name_2020,
+    Item_Description    = item_description_2020,
+    Serving_Size        = serving_size_2020,
+    Serving_Size_Unit   = serving_size_unit_2020,
+    Calories            = calories_2020,
+    Total_Fat           = total_fat_2020,
+    Sodium              = sodium_2020,
+    Saturated_Fat       = saturated_fat_2020,
+    Trans_Fat           = trans_fat_2020,
+    Cholesterol         = cholesterol_2020,
+    Carbohydrates       = carbohydrates_2020,
+    Protein             = protein_2020,
+    Sugar               = sugar_2020,
+    Dietary_Fiber       = dietary_fiber_2020,
+    Calories_100g       = calories_100g_2020,
+    Total_Fat_100g      = total_fat_100g_2020,
+    Saturated_Fat_100g  = saturated_fat_100g_2020,
+    Trans_Fat_100g      = trans_fat_100g_2020,
+    Cholesterol_100g    = cholesterol_100g_2020,
+    Sodium_100g         = sodium_100g_2020,
+    Carbohydrates_100g  = carbohydrates_100g_2020,
+    Protein_100g        = protein_100g_2020,
+    Sugar_100g          = sugar_100g_2020,
+    Dietary_Fiber_100g  = dietary_fiber_100g_2020,
+    Kids_Meal           = kids_meal_2020,
+    Regional            = regional_2020,
+    Shareable           = shareable_2020,
+    Limited_Time_Offer  = limited_time_offer_2020
+  )
+
+
+cols_to_remove_2021 <- c(
+  "matched_2020", "new_item_2021", "serving_size_text", "serving_size_household",      "potassium","calories_text", "total_fat_text", "saturated_fat_text", "trans_fat_text","cholesterol_text", "sodium_text", "potassium_text", "carbohydrates_text","protein_text", "sugar_text", "dietary_fiber_text", "combo_meal", "notes", "iurl", "f_id", "nutr_scraper", "menu_scraper"
+)
+
+data_2021 <- read_excel("2021nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove_2021)) %>%  
+  rename(
+    Menu_Item_ID = menu_item_id,
+    Restaurant = restaurant,
+    Food_Category       = food_category,
+    Item_Name           = item_name,
+    Item_Description    = item_description,
+    Serving_Size        = serving_size,
+    Serving_Size_Unit   = serving_size_unit,
+    Calories            = calories,
+    Total_Fat           = total_fat,
+    Sodium              = sodium,
+    Saturated_Fat       = saturated_fat,
+    Trans_Fat           = trans_fat,
+    Cholesterol         = cholesterol,
+    Carbohydrates       = carbohydrates,
+    Protein             = protein,
+    Sugar               = sugar,
+    Dietary_Fiber       = dietary_fiber,
+    Kids_Meal           = kids_meal,
+    Regional            = regional,
+    Shareable           = shareable,
+    Limited_Time_Offer  = limited_time_offer
+  ) %>% mutate(Year = 2021)
+
+
+cols_to_remove_2022 <- c(
+  "matched_2021", "new_item_2022", "serving_size_text", "serving_size_household",      "potassium","calories_text", "total_fat_text", "saturated_fat_text", "trans_fat_text","cholesterol_text", "sodium_text", "potassium_text", "carbohydrates_text","protein_text", "sugar_text", "dietary_fiber_text", "notes"
+)
+
+data_2022 <- read_excel("2022nutrition.xlsx") %>%
+  select(-any_of(cols_to_remove_2022)) %>%  
+  rename(
+    Menu_Item_ID = menu_item_id,
+    Restaurant = restaurant,
+    Food_Category       = food_category,
+    Item_Name           = item_name,
+    Item_Description    = item_description,
+    Serving_Size        = serving_size,
+    Serving_Size_Unit   = serving_size_unit,
+    Calories            = calories,
+    Total_Fat           = total_fat,
+    Sodium              = sodium,
+    Saturated_Fat       = saturated_fat,
+    Trans_Fat           = trans_fat,
+    Cholesterol         = cholesterol,
+    Carbohydrates       = carbohydrates,
+    Protein             = protein,
+    Sugar               = sugar,
+    Dietary_Fiber       = dietary_fiber,
+  ) %>% mutate(Year = 2022)
+```
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+convert_types <- function(df) {
+  df %>%
+    mutate(
+      Menu_Item_ID = as.integer(Menu_Item_ID),
+      Serving_Size = as.double(Serving_Size),
+      Year = as.integer(Year),
+      Calories = as.double(Calories),
+      Sodium = as.double(Sodium),
+      Total_Fat = as.double(Total_Fat),
+      Saturated_Fat = as.double(Saturated_Fat),
+      Trans_Fat = as.double(Trans_Fat),
+      Cholesterol = as.double(Cholesterol),
+      Carbohydrates = as.double(Carbohydrates),
+      Protein = as.double(Protein),
+      Sugar = as.double(Sugar),
+      Dietary_Fiber = as.double(Dietary_Fiber),
+      Calories_100g = as.double(Calories_100g),
+      Total_Fat_100g = as.double(Total_Fat_100g),
+      Saturated_Fat_100g = as.double(Saturated_Fat_100g),
+      Trans_Fat_100g = as.double(Trans_Fat_100g),
+      Cholesterol_100g = as.double(Cholesterol_100g),
+      Sodium_100g = as.double(Sodium_100g),
+      Carbohydrates_100g = as.double(Carbohydrates_100g),
+      Protein_100g = as.double(Protein_100g),
+      Sugar_100g = as.double(Sugar_100g),
+      Dietary_Fiber_100g = as.double(Dietary_Fiber_100g),
+      Kids_Meal = as.integer(Kids_Meal),
+      Regional = as.integer(Regional),
+      Shareable = as.integer(Shareable),
+      Limited_Time_Offer = as.integer(Limited_Time_Offer)
+    )
+}
+
+# Apply it to all your datasets
+data_2008 <- convert_types(data_2008)
+data_2010 <- convert_types(data_2010)
+data_2012 <- convert_types(data_2012)
+data_2013 <- convert_types(data_2013)
+data_2014 <- convert_types(data_2014)
+data_2015 <- convert_types(data_2015)
+data_2016 <- convert_types(data_2016)
+data_2017 <- convert_types(data_2017)
+data_2018 <- convert_types(data_2018)
+data_2019 <- convert_types(data_2019)
+data_2020 <- convert_types(data_2020)
+
+
+convert_types_2 <- function(df) {
+  df %>%
+    mutate(
+      Menu_Item_ID = as.integer(Menu_Item_ID),
+      Serving_Size = as.double(Serving_Size),
+      Year = as.integer(Year),
+      Calories = as.double(Calories),
+      Sodium = as.double(Sodium),
+      Total_Fat = as.double(Total_Fat),
+      Saturated_Fat = as.double(Saturated_Fat),
+      Trans_Fat = as.double(Trans_Fat),
+      Cholesterol = as.double(Cholesterol),
+      Carbohydrates = as.double(Carbohydrates),
+      Protein = as.double(Protein),
+      Sugar = as.double(Sugar),
+      Dietary_Fiber = as.double(Dietary_Fiber),
+      Kids_Meal = as.integer(Kids_Meal),
+      Regional = as.integer(Regional),
+      Shareable = as.integer(Shareable),
+      Limited_Time_Offer = as.integer(Limited_Time_Offer)
+    )
+}
+
+data_2021 <- convert_types_2(data_2021)
+
+
+convert_types_3 <- function(df) {
+  df %>%
+    mutate(
+      Menu_Item_ID = as.integer(Menu_Item_ID),
+      Serving_Size = as.double(Serving_Size),
+      Year = as.integer(Year),
+      Calories = as.double(Calories),
+      Sodium = as.double(Sodium),
+      Total_Fat = as.double(Total_Fat),
+      Saturated_Fat = as.double(Saturated_Fat),
+      Trans_Fat = as.double(Trans_Fat),
+      Cholesterol = as.double(Cholesterol),
+      Carbohydrates = as.double(Carbohydrates),
+      Protein = as.double(Protein),
+      Sugar = as.double(Sugar),
+      Dietary_Fiber = as.double(Dietary_Fiber),
+    )
+}
+
+data_2022 <- convert_types_3(data_2022)
+
+nutrition_all <- bind_rows(
+  data_2008, data_2010, data_2012, data_2013, data_2014,
+  data_2015, data_2016, data_2017, data_2018, data_2019,
+  data_2020, data_2021, data_2022
+)
+```
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+library(dplyr)
+library(ggplot2)
+
+all_restaurants <- c(
+  "Culver's","Romano's Macaroni Grill","Subway","Starbucks",
+  "Taco Bell","Tim Hortons","Arby's","Whataburger",
+  "White Castle","Applebee's","Baskin Robbins","Bob Evans",
+  "Bojangles","Boston Market","Burger King","Captain D's",
+  "Chick-Fil-A","Carl's Jr.","Chili's","Chipotle",
+  "Church's Chicken","Ci Ci's Pizza","Dairy Queen","Del Taco",
+  "Denny's","Dominos","Dunkin' Donuts","Einstein Bros",
+  "El Pollo Loco","Golden Corral","Hardee's","In-N-Out Burger",
+  "Jack in the Box","Jamba Juice","Jason's Deli","KFC",
+  "Krystal","Little Caesars","Long John Silver's","McDonald's",
+  "O'Charley's","Olive Garden","PF Chang's","Panda Express",
+  "Panera Bread","Papa John's","Papa Murphy's","Pizza Hut",
+  "Popeyes","Quiznos","Red Lobster","Ruby Tuesday",
+  "Sonic","Steak 'N Shake","Wendy's","Zaxby's",
+  "California Pizza Kitchen","Checker's Drive-In/Rallys","Five Guys","Friendly's",
+  "IHOP","Jimmy John's","LongHorn Steakhouse","Outback Steakhouse",
+  "TGI Friday's","Qdoba","7 Eleven","Carrabba's Italian Grill",
+  "Casey's General Store","Chuck E. Cheese","Krispy Kreme","On the Border",
+  "Perkins","Red Robin","Sheetz","Wawa",
+  "Sbarro","Auntie Anne's","Firehouse Subs","McAlister's Deli",
+  "Moe's Southwest Grill","Bonefish Grill","Wingstop","Yard House",
+  "Jersey Mike's Subs","Joe's Crab Shack","Noodles & Company","BJ's Restaurant & Brewhouse",
+  "Famous Dave's","Round Table Pizza","Hooters","The Capital Grille",
+  "Frisch's Big Boy","Marco's Pizza","Dickey's Barbeque Pit","Potbelly Sandwich Shop",
+  "Buffalo Wild Wings","Cheddar's Casual Café/Cheddar's Scratch Kitchen","Cracker Barrel","Dave & Buster's",
+  "Freddy's Frozen Custard & Steakburgers","Logans Roadhouse","Portillo's","Raising Cane's Chicken Fingers",
+  "Shake Shack","The Cheesecake Factory","Tropical Smoothie Café","Waffle House",
+  "7-Eleven","Big Boy/Frisch's Big Boy","Checker's Drive-In / Rally's","Cheddar's Casual Cafe / Cheddar's Scratch Kitchen",
+  "Chick-Fil-A Lemonade, Medium","Dickey's Barbeque","Domino's","Hooter's",
+  "In-N-Out","Little Caesar's","Logan's Roadhouse","Longhorn Steakhouse",
+  "On The Border","Papa Muphy's","Potbelly's Sandwich Works","Carls Jr",
+  "Checker's Drive-In/ Rally's","Cheddar's Casual Café / Cheddar's Scratch Kitchen",
+  "Chick Fil A","Ci Ci's","Romano's Macaroni & Grill"
+)
+
+cuisine_mapping <- data.frame(Restaurant = all_restaurants, stringsAsFactors = FALSE) %>%
+  mutate(
+    Cuisine = case_when(
+      Restaurant %in% c("McDonald's","Burger King","Wendy's","In-N-Out Burger","In-N-Out","Five Guys","Shake Shack","Hardee's","Jack in the Box","Sonic","White Castle","Whataburger","Carl's Jr.","Krystal","Freddy's Frozen Custard & Steakburgers","Bojangles","Checker's Drive-In / Rally's","Checker's Drive-In/ Rally's","Big Boy/Frisch's Big Boy","Frisch's Big Boy", "Culver's", "Portillo's","Steak 'N Shake", "Checker's Drive-In/Rallys", "Carls Jr") ~ "Burgers / Fast Food",
+      Restaurant %in% c("Pizza Hut","Papa John's","Little Caesars","Marco's Pizza","Ci Ci's","Round Table Pizza","Sbarro","California Pizza Kitchen","Romano's Macaroni Grill","Romano's Macaroni & Grill","Carrabba's Italian Grill", "Ci Ci's Pizza","Papa Murphy's", "Domino's","Dominos", "Little Caesar's","Papa Muphy's") ~ "Pizza",
+      Restaurant %in% c("Chick-Fil-A","Subway","Panera Bread","Jimmy John's","Potbelly Sandwich Shop","Popeyes","Church's Chicken","Arby's","Jason's Deli","Firehouse Subs","McAlister's Deli","Chick Fil A","Dickey's Barbeque","Dickey's Barbeque Pit","El Pollo Loco","Potbelly's Sandwich Works", "KFC",  "Quiznos", "Zaxby's", "Wingstop", "Jersey Mike's Subs", "Raising Cane's Chicken Fingers","Chick-Fil-A Lemonade, Medium") ~ "Chicken / Sandwich / Subs",
+      Restaurant %in% c("Taco Bell","Qdoba","Moe's Southwest Grill","Del Taco","On the Border", "Chipotle", "On The Border") ~ "Mexican / Tex-Mex",
+      Restaurant %in% c("Starbucks","Dunkin' Donuts","Tim Hortons","7-Eleven","7 Eleven","Jamba Juice","Krispy Kreme","Auntie Anne's","Einstein Bros") ~ "Coffee / Snacks / Bakery",
+      Restaurant %in% c("Applebee's","Chili's","Olive Garden","TGI Friday's","Ruby Tuesday","Cheesecake Factory","O'Charley's","Friendly's","Dave & Buster's","Perkins","Red Robin","Cheddar's Casual Café/Cheddar's Scratch Kitchen","Cheddar's Casual Cafe / Cheddar's Scratch Kitchen","Bob Evans","Boston Market","Cracker Barrel", "Denny's", "IHOP", "Yard House", "BJ's Restaurant & Brewhouse", "The Cheesecake Factory", "Waffle House", "Logan's Roadhouse", "Cheddar's Casual Café / Cheddar's Scratch Kitchen") ~ "Casual Dining / Sit-Down",
+      Restaurant %in% c("Red Lobster","Bonefish Grill","LongHorn Steakhouse","Outback Steakhouse","Buffalo Wild Wings","The Capital Grille", "Captain D's","Golden Corral","Hooters","Hooter's","Famous Dave's","Logans Roadhouse","Longhorn Steakhouse","Long John Silver's", "Joe's Crab Shack" ) ~ "Seafood / Steak / BBQ",
+      Restaurant %in% c("Baskin Robbins","Dairy Queen") ~ "Ice Cream / Desserts",
+      Restaurant %in% c("Wawa","Sheetz","Casey's General Store") ~ "Convenience / Quick Serve",
+      TRUE ~ "Other / Miscellaneous"
+    )
+  )
+
+nutrition_cuisine <- nutrition_all %>%
+  left_join(cuisine_mapping, by = c("Restaurant" = "Restaurant"))
+```
+
+<h1 style="text-align: center; color: darkblue;">How Fast Food has Gotten Gradually More Unhealthy Over Time and the Public Health Concern that Raises</h1>
+
+<h3 style="text-align: center;">STAT 3280: Final Project (12/1/2025)</h3>
+<h4 style="text-align: center;">Maya Murray</h4>
+
+<div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
+![](/Users/mayamurray/Desktop/FASTFOOD.png)
+</div>
+
+<h2 style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Introduction:</h2> 
+
+Fast food has become a defining feature of American culture, evolving from a postwar convenience into a multibillion-dollar global industry. Its origins can be traced back to the early 20th century, when chains like White Castle, founded in 1921, revolutionized dining by offering cheap, standardized hamburgers to the masses (Schlosser, 2001). After World War II, the rise of car culture and suburban expansion fueled an explosion of fast-food franchises. Most notably, McDonald’s opened its first restaurant in 1948 and quickly became the model for efficiency and affordability (Kroc, 1977). What began as a novel way to feed busy Americans on the go has since developed into an industry that <b>profoundly shapes global eating habits</b>.
+
+In the twenty-first century, fast food has become closely associated with America’s growing health problems. Many researchers claim that meals have become <b>larger, saltier, and more processed</b>, leading to rising rates of obesity and diabetes (CDC, 2020; Drewnowski and Rehm, 2022). Fast-food restaurants are nearly everywhere, and their convenience, low prices, and constant advertising have made them a routine part of daily life for millions of Americans. In many communities, especially lower-income or urban areas, fast food outlets are far more accessible than grocery stores. This accessibility makes it essential to question the true nutritional value and public health impact of these establishments.
+
+This brings me to the focus of my project: <span style="background-color: #FFFF99;">examining how the fast-food industry has evolved between 2008 and 2022 and what that evolution might reveal about rising obesity and diet-related illnesses in the United States.</span> Having grown up in an era where fast food is a constant presence in everyday life, I’ve seen how deeply embedded it has become in American culture, often treated as a quick, harmless option despite increasing health concerns. Through analyzing visual data and nutritional information, my project aims to uncover changes in the fast-food industry and how they may lead to public health problems. 
+
+<h2 style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Questions:</h2> 
+
+1.  <a href="#calories-change-overtime">How have different nutrition metrics changed overtime throughout the fast food industry?</a>
+2.  <a href="#changes-in-drink-nutrition">What changes have been made in drink sizes and nutrition?</a>
+3.  <a href="#serving-size-changes">Are portion sizes rising over time?</a>
+4.  <a href="#changes-in-nutrition-in-different-types-of-fast-food">Are certain types of fast food worse than others?</a>
+5.  <a href="#childrens-meals">How nutritious are children's meals offered by fast food restaurants?</a>
+
+<h2 style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">My Data:</h2> 
+
+I have data from 2008 - 2022 minus 2009 and 2011 because it was not available (New York City Department of Health and Mental Hygiene, n.d.). 
+
+My data includes the following chains/restaurants: McDonald's, Burger King, Wendy's, In-N-Out, Five Guys, Shake Shack, Hardee's, Jack in the Box, Sonic, White Castle, Whataburger, Carl's Jr., Krystal, Freddy's Frozen Custard & Steakburgers, Bojangles, Checker's Drive-In / Rally's, Frisch's Big Boy, Culver's, Portillo's, Steak 'N Shake, Pizza Hut, Papa John's, Little Caesars, Marco's Pizza, Ci Ci's, Round Table Pizza, Sbarro, California Pizza Kitchen, Romano's Macaroni Grill, Carrabba's Italian Grill, Papa Murphy's, Domino's, Chick-Fil-A, Subway, Panera Bread, Jimmy John's, Potbelly Sandwich Shop, Popeyes, Church's Chicken, Arby's, Jason's Deli, Firehouse Subs, McAlister's Deli, Dickey's Barbeque, El Pollo Loco, KFC, Quiznos, Zaxby's, Wingstop, Jersey Mike's Subs, Raising Cane's Chicken Fingers, Taco Bell, Qdoba, Moe's Southwest Grill, Del Taco, On the Border, Chipotle, Starbucks, Dunkin' Donuts, Tim Hortons, 7-Eleven, Jamba Juice, Krispy Kreme, Auntie Anne's, Einstein Bros, Applebee's, Chili's, Olive Garden, TGI Friday's, Ruby Tuesday, Cheesecake Factory, O'Charley's, Friendly's, Dave & Buster's, Perkins, Red Robin, Cheddar's Casual Café/Cheddar's Scratch Kitchen, Bob Evans, Boston Market, Cracker Barrel, Denny's, IHOP, Yard House, BJ's Restaurant & Brewhouse, The Cheesecake Factory, Waffle House,Red Lobster, Bonefish Grill, LongHorn Steakhouse, Outback Steakhouse, Buffalo Wild Wings, The Capital Grille, Captain D's, Golden Corral, Hooters, Famous Dave's, Logans Roadhouse, Longhorn Steakhouse, Long John Silver's, Joe's Crab Shack, Baskin Robbins, Dairy Queen, Wawa, Sheetz, Casey's General Store. 
+
+The large number of restaurants from different categories allows for a more comprehensive sample than those used in some other studies exploring this topic.
+
+The data on each item at the restaurants include food category (salad, entree, burger, ect.), item name, item description, serving size, serving size unit, calories, total fat, sodium, saturated fat, trans fat, cholesterol, carbohydrates, protein, sugar, dietary fiber, kids meal (0 is no and 1 is yes), regional (0 is no and 1 is yes), shareable (0 is no and 1 is yes), and limited time offer (0 is no and 1 is yes).
+
+I also added a cuisine category separating the restaurants above into burgers/fast food, pizza, chicken/sandwich/subs, mexican/tex-mex, casual dining/sit-down, seafood/steak/BBQ, ice cream/desserts", convenience/quick serve, and other/ miscellaneous. 
+
+View of a snippet of the data bellow:<br>
+
+```{r, echo=FALSE, message=FALSE}
+library(knitr)
+library(rmarkdown)
+nutrition_cuisine_1 <- nutrition_cuisine %>%
+  select(
+    -Calories_100g,
+    -Total_Fat_100g,
+    -Saturated_Fat_100g,
+    -Trans_Fat_100g,
+    -Cholesterol_100g,
+    -Sodium_100g,
+    -Carbohydrates_100g,
+    -Protein_100g,
+    -Sugar_100g,
+    -Dietary_Fiber_100g
+  )
+
+paged_table(head(nutrition_cuisine_1))
+```
+
+<h2 id="calories-change-overtime" style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Calories Change Overtime:</h2> <br>
+
+```{r, echo=FALSE, message=FALSE, fig.align='center'}
+library(dplyr)
+library(ggplot2)
+
+menu_filtered <- nutrition_all %>%
+  mutate(
+    Combined_Category = case_when(
+      Food_Category %in% c("Appetizers & Sides", "Appetizers & sides", "Soup", "Fried Potatoes") ~ "Appetizers & Sides",
+      Food_Category %in% c("Desserts", "Baked Goods") ~ "Desserts & Baked Goods",
+      Food_Category %in% c("Sandwiches", "Burgers") ~ "Sandwiches & Burgers",
+      Food_Category %in% c("Pizza", "Entrees", "Salads") ~ "Pizza / Entrees / Salads",
+      TRUE ~ NA_character_
+    )
+  ) %>%
+  filter(!is.na(Combined_Category))
+
+menu_summary <- menu_filtered %>%
+  group_by(Year, Combined_Category) %>%
+  summarise(
+    mean_calories = mean(Calories, na.rm = TRUE),
+    sd_calories = sd(Calories, na.rm = TRUE),
+    n = n(),
+    se = sd_calories / sqrt(n),
+    lower = mean_calories - 1.96 * se,
+    upper = mean_calories + 1.96 * se,
+    .groups = "drop"
+  )
+
+
+ggplot(menu_summary, aes(x = Year, y = mean_calories)) +
+  geom_line(color = "black") +
+  geom_point(color = "black") +
+  geom_ribbon(aes(ymin = lower, ymax = upper), fill = "gray", alpha = 0.3) +
+  facet_wrap(~ Combined_Category, scales = "fixed") +
+  labs(
+    title = "Calorie Increase in Fast Food Cateogries from 2008 - 2022",
+    x = "Year",
+    y = "Mean Calories"
+  ) +
+  coord_cartesian(ylim = c(300, 700)) +
+  theme_minimal(base_size = 14)
+```
+
+<br> This graph shows the mean calories each year from 2008 to 2022 (excluding 2009 and 2011) in 4 different food categories. It can be seen that in each category, there is a <b>steady increase in calories from 2008 to 2022</b>, supporting the idea that fast food items have been growing calorically. 
+
+Some categories have a greater increase than others. The data reveal that Appetizers & Sides experienced the most dramatic increase in calories (200.5 calories). The rise of loaded fries, breaded chicken sides, and shareable combo platters has transformed what were once small accompaniments into calorie heavy additions to meals. Pizza/Entrées/Salads follow closely behind (162.5 calories), reflecting how chains have incorporated more calorie dense sauces and dressings and processed or fried toppings to boost flavor and customer satisfaction. Desserts & Baked Goods also show a notable increase, likely due to the growing popularity of large premium sweets and items that emphasize richness (145.6 calories). Finally, Sandwiches & Burgers, while showing the smallest increase overall (96.5 calories), still exhibit a steady upward trend. This is possibly driven by the introduction of more complex signature sandwiches and double patty options. Taken together, these findings indicate that nearly every fast food category has grown more calorie dense between 2008 and 2022, aligning with national research showing steady increases in overall energy content (Dunford et al.; Bleich et al.). 
+
+<div style="width: 80%; margin: 50px auto 0 auto;">
+
+```{r, echo=FALSE, message=FALSE, message=FALSE, fig.align='center'}
+library(dplyr)
+library(plotly)
+
+top10_restaurants <- c(
+  "McDonald's", "Starbucks", "Chick-Fil-A", "Taco Bell",
+  "Wendy's", "Dunkin' Donuts", "Burger King", "Subway", 
+  "Popeyes", "Chipotle"
+)
+
+restaurant_colors <- c(
+  "McDonald's" = "#FFC72C",     
+  "Starbucks" = "#023020",      
+  "Chick-Fil-A" = "#E51636",    
+  "Taco Bell" = "#682A8F",      
+  "Wendy's" = "#24ACE9",        
+  "Dunkin' Donuts" = "#FE6D01", 
+  "Burger King" = "#0033A0",    
+  "Subway" = "#008C15",         
+  "Popeyes" = "#00B2A9",        
+  "Chipotle" = "#451400"        
+)
+
+unhealthy_index <- nutrition_all %>%
+  filter(
+    Restaurant %in% top10_restaurants,
+    !is.na(Year), !is.na(Calories), 
+    !is.na(Total_Fat), !is.na(Sugar)
+  ) %>%
+  mutate(Unhealthiness_Score = Calories + Total_Fat + Sugar) %>%
+  group_by(Year, Restaurant) %>%
+  summarise(
+    avg_calories = mean(Calories, na.rm = TRUE),
+    avg_fat = mean(Total_Fat, na.rm = TRUE),
+    avg_sugar = mean(Sugar, na.rm = TRUE),
+    avg_unhealthiness = mean(Unhealthiness_Score, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Health_Rating = scales::rescale(-avg_unhealthiness, to = c(1, 10))
+  )
+
+plot_ly(
+  unhealthy_index,
+  x = ~Year,
+  y = ~avg_unhealthiness,
+  color = ~Restaurant,
+  colors = restaurant_colors,
+  type = "scatter",
+  mode = "lines+markers",
+  text = ~paste(
+    "<b>Restaurant:</b>", Restaurant,
+    "<br><b>Year:</b>", Year,
+    "<br><b>Average Calories:</b>", round(avg_calories, 1),
+    "<br><b>Average Total Fat:</b>", round(avg_fat, 1), "g",
+    "<br><b>Average Sugar:</b>", round(avg_sugar, 1), "g",
+    "<br><b>Health Rating:</b>", round(Health_Rating, 1), "/10"
+  ),
+  hoverinfo = "text"
+) %>%
+  layout(
+    title = list(
+      text = paste0(
+        "Unhealthiness Score by Restaurant Over Time<br>",
+        "<sub>Top 10 Restaurants (Excluding Beverages)</sub>"
+      )
+    ),
+    xaxis = list(title = "Year"),
+    yaxis = list(title = "Average Unhealthiness Score (Calories + Fat + Sugar)"),
+    legend = list(title = list(text = "Restaurant"))
+  )
+```
+</div>
+
+This graph shows the top 10 fast food restaurants (fully available within this data set) according to FoodIndustry.com. The y-axis represents the average Unhealthiness Score, calculated by totaling calories, total fat (in grams), and sugar (in grams) of each menu item. Hovering over a data point displays the Health Rating, a reversed scale where higher values indicate healthier offerings.
+
+The general trend shows that most of these top chains have become more calorie dense and higher in sugar and fat over time. Notably, Wendy’s shows a dramatic increase in unhealthiness, with its Health Rating dropping from 6.3 to 1.6, while Subway decreased from 5.8 to 3.1, and Chick-fil-A from 6.6 to 2.2. <b>Burger King and Wendy's features some of the unhealthiest menu items, such as the Bacon King with over 1,200 calories and the Pretzel Bacon Pub Triple with over 1,500 calories</b> (New York Post). 
+
+Though Taco Bell and Starbucks can be seen as exceptions with modest decreases in unhealthiness, the full picture suggests deeper inequities. At Taco Bell, many of the cheapest offerings are among the least healthy. Think of value‑menu tacos, burritos, nachos, and similar items that pack high calories, fat, and sodium yet remain low‑cost. Their healthier items, however, like the Taco Bell’s Power Bowl ($5.49, 490 calories, released July 2021) come at a higher price (Cheapism). Similarly, Starbucks, with more healthy items, markets itself toward a more affluent clientele. Its handcrafted, specialty coffees, seasonal drinks, and drink customizations carry premium prices. This shows how healthier fast food options tend to be more expensive and less accessible, especially for lower income consumers. While some chains have improved menu options, the higher cost of healthier items highlights <b>disparities in access</b>, showing that nutritional improvements are not equally available to all consumers (Cheapism).
+
+Overall, this visualization and the visualization prior supports the broader trend that fast food has generally become less healthy over the past decade, with most chains increasing in calories, fat, and sugar. This trend raises serious public health concerns, as it contributes to obesity, heart disease, and other diet related chronic conditions, especially among populations with limited access to healthier food options.
+
+
+<h2 id="changes-in-drink-nutrition" style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Changes in Drink Nutrition:</h2><br>  
+
+```{r, echo=FALSE, message=FALSE, fig.align='center'}
+library(dplyr)
+library(ggplot2)
+
+beverage_plot <- nutrition_all %>%
+  filter(Food_Category == "Beverages") %>%
+  group_by(Year) %>%
+  summarise(mean_serving_oz = mean(Serving_Size, na.rm = TRUE)) %>%
+  ungroup()
+
+all_years <- data.frame(Year = 2008:2022)
+beverage_plot_final <- all_years %>%
+  left_join(beverage_plot, by = "Year") %>%
+  mutate(Year_Factor = factor(Year, levels = 2008:2022))
+
+base_color <- "gray30"
+accent_color <- "black"
+
+y_max_value <- max(beverage_plot_final$mean_serving_oz, na.rm = TRUE)
+y_upper_limit <- y_max_value * 1.15
+
+ggplot(beverage_plot_final, aes(x = Year_Factor, y = mean_serving_oz)) +
+  geom_segment(
+    data = filter(beverage_plot_final, !is.na(mean_serving_oz)),
+    aes(xend = Year_Factor, yend = 0),
+    color = base_color,
+    linewidth = 1
+  ) +
+  geom_point(
+    data = filter(beverage_plot_final, !is.na(mean_serving_oz)),
+    color = accent_color,
+    size = 4,
+    fill = "white",
+    shape = 21,
+    stroke = 1.5
+  ) +
+  geom_text(
+    data = filter(beverage_plot_final, !is.na(mean_serving_oz)),
+    aes(label = round(mean_serving_oz, 1)),
+    vjust = -1.2,
+    size = 4,
+    color = base_color
+  ) +
+  labs(
+    title = "Average Beverage Serving Size Over Time (2008–2022)",
+    x = "Year",
+    y = "Average Serving Size (fl oz)"
+  ) +
+  scale_y_continuous(limits = c(0, y_upper_limit), expand = expansion(mult = c(0, 0))) +
+  scale_x_discrete(drop = FALSE) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(size = 18),
+    axis.title.x = element_blank(),
+    axis.title.y = element_text(margin = margin(r = 10), color = base_color),
+    axis.text.x = element_text(color = base_color),
+    axis.text.y = element_text(color = base_color),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor.x = element_blank(),
+    legend.position = "none"
+  )
+```
+
+This graph shows how the average serving size of beverages has changed from 2008 to 2022. For most of the period before 2017, serving sizes remained relatively steady, indicating little change in how much beverage was being served. 2017 and onward  there is a <b>sharp increase in serving size</b>, suggesting that fast food chains began offering larger portions. This increase may reflect industry strategies such as upsizing drinks in value meals or introducing large options as the default. The rise in serving size is significant because larger portions can result in higher calorie and sugar intake, even if the beverage formulation remains the same, potentially increasing health risks over time. <br>  
+
+<div style="width: 80%; margin: 50px auto 0 auto;">
+![](fast_food_drinks.gif)
+</div>
+
+This animation plots calories on the x‑axis and sugar content (in grams) on the y‑axis for all beverages in the dataset, with each frame representing a different year. Over time, the points spread outward, illustrating that beverages have become increasingly high in both calories and sugar between 2008 and 2022. Some drinks reach up to <b>550 grams of sugar</b>, far exceeding recommended daily limits. This raises serious public‑health concerns such as obesity, type 2 diabetes, cardiovascular disease, and dental decay. Because calories from sugary beverages are consumed in liquid form, lacking the fiber, protein, or fat that promote satiety, they are less likely to trigger a feeling of fullness than solid foods, which makes over consumption more probable. Drinks like this are likely to contribute to excess energy intake and weight gain (Miller, Victoria, et al.). For these reasons, trends toward larger, more sugar‑dense beverage servings carry important implications for public health.
+
+<h2 id="serving-size-changes" style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Serving Size Changes:</h2><br>  
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE, fig.align='center'}
+library(dplyr)
+library(ggplot2)
+
+serving_data <- nutrition_all %>%
+  filter(!is.na(Year), !is.na(Serving_Size), !is.na(Serving_Size_Unit)) %>%
+  mutate(
+    Serving_Size_Unit = trimws(tolower(Serving_Size_Unit)),  # clean up spaces, lowercase
+    Serving_Size_g = case_when(
+      Serving_Size_Unit %in% c("g", "g*", "g.") ~ Serving_Size,
+      Serving_Size_Unit %in% c("oz", "oz cup", "lb", "lb.", "lbs", "lb*", "oz.", "gallon") ~ Serving_Size * 28.35,
+      Serving_Size_Unit %in% c("fl oz", "fl oz*", "fl oz.", "floz", "fl  oz", "fl loz") ~ Serving_Size * 29.57,
+      Serving_Size_Unit %in% c("ml", "mL", "l", "liter", "liters") ~ Serving_Size,
+      Serving_Size_Unit %in% c("tbs", "tbsp", "tbsp.", "tbs.", "tbs*", "tbsps") ~ Serving_Size * 14.79,
+      Serving_Size_Unit %in% c("tsp", "tsp.") ~ Serving_Size * 4.93,
+      Serving_Size_Unit %in% c("cup", "cups") ~ Serving_Size * 240,
+      TRUE ~ NA_real_   # leave non-convertible units as NA
+    )
+  ) %>%
+  filter(!is.na(Serving_Size_g))
+
+portion_by_year <- serving_data %>%
+  group_by(Year) %>%
+  summarise(avg_serving_size_g = mean(Serving_Size_g, na.rm = TRUE))
+
+ggplot(portion_by_year, aes(x = Year, y = avg_serving_size_g)) +
+  geom_area(fill = "skyblue", alpha = 0.6) +
+  geom_line(color = "steelblue", size = 1) +
+  labs(
+    title = "Average Portion Sizes Over Time",
+    x = "Year",
+    y = "Average Serving Size (grams)"
+  ) +
+  theme_minimal(base_size = 14)
+```
+<br> This graph shows the change in average portion size for all menu items from 2008 to 2022. We observe a steady increase from 281g to 394g. As was the case with beverages, this upward trend underscores how fast‑food and convenience meals have <b>grown larger over time</b>, contributing to higher caloric intake without consumers necessarily realizing it. Larger portions tend to promote overeating and make it harder to maintain a balanced diet, which may help explain the parallel rise in obesity and diet‑related illnesses during this period. The data suggests that portion inflation has become standard practice in the industry, reflecting a continuing emphasis on perceived value and consumer satisfaction over nutritional moderation.
+
+<h2 id="changes-in-nutrition-in-different-types-of-fast-food" style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Changes in Nutrition in Different Types of Fast Food:</h2>
+
+**<a href="https://mayamurray.shinyapps.io/ShinyAppTwo/" target="_blank">Link to Shiny App</a>**
+
+![](/Users/mayamurray/Desktop/ShinyAppExplorer.png)
+
+This Shiny app shows how fast food items have gotten more unhealthy over time. By comparing different cuisine categories, toggling beverages on and off, and applying moving averages, the app makes it easy to see which types of restaurants contribute most to rising levels of calories, sodium, fats, and other nutrients. The visualizations reveal several clear patterns:
+
+When beverages aren't included, <b>casual dining consistently sits at the top across all nutrients</b>, while Seafood/Steak/BBQ shows the most volatility, even though it ultimately follows the same upward trajectory. Although both increase, the Chicken/Sandwich/Subs category generally stays the lowest, and Burgers/Fast Food remains in the middle. Burgers and drive through chains are often blamed for unhealthy eating, the Shiny app reveals that sit down Casual Dining restaurants actually have the highest levels of calories, sodium, fats, and cholesterol across the board. These sit down places often appear more home style, but the data shows they contribute more to the nutritional overload driving today’s public health concerns. One major study comparing fast casual or sit down restaurant entrées with fast food meals found that fast casual items averaged about 760 calories per entrée, compared with 561 calories for fast food (EurekAlert), which affirms what the data shows.  
+
+When beverages are added, the overall amounts lower and the lines flatten for sodium, cholesterol, carbohydrates, total fat, and calories, since drinks are often lower in these nutrients. Sugar, on the other hand, rises, and the Burgers/Fast Food category jumps above the others, highlighting how that cuisine type relies heavily on sugary beverages. The 3-year moving average filter smooths out all the patterns, making it easier to see the underlying trends, especially in the area graph and the stacked bar graph.
+
+
+<h2 id="childrens-meals" style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Children's Meals:</h2>
+
+**<a href= https://public.tableau.com/views/HW8_17636557444850/FastFoodGraph?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link>Link to Tableau Graph</a><br>**
+
+![](/Users/mayamurray/Desktop/TableauGraph.png)
+
+<br>This visualization compares the nutrition content of kids’ meals over time to the recommended amounts for a single meal for children ages 9–13, revealing several concerning trends. Across the top panels, <b>sugar and trans fat levels routinely exceed the recommended thresholds</b>, with sugar in particular staying well above the guideline every year shown. Due to the fact that the goal should be to avoid trans fats entirely, even as trans fat begins to decline after 2010, it still remains higher than ideal. This indicates that many kids’ meals continue to include unhealthy fats despite industry pledges to phase them out.
+
+In contrast, protein and dietary fiber, the nutrients children need more of, consistently fall below recommended levels. Protein occasionally approaches the guideline but rarely meets it, and fiber remains very low across the entire period, far below what is considered appropriate for a balanced meal. This imbalance shows that kids' meals are not only too high in sugars and unhealthy fats but also <b>lacking in essential nutrients that support healthy growth and development</b>.
+
+Taken together, these patterns highlight how kids’ meals contribute to the broader nutritional challenges facing American families. Meals marketed to children often appear small and fun, yet the data reveals a persistent mismatch between what children are served and what they need nutritionally. Understanding these gaps underscores the importance of rethinking kids’ menu standards as part of addressing rising rates of childhood obesity and diet related illness in the United States.
+
+```{r, echo=FALSE, message=FALSE, fig.align='center'}
+library(dplyr)
+library(ggplot2)
+library(patchwork)
+
+category_colors <- c(
+  "Appetizers & Sides" = "#D55E00",
+  "Desserts" = "#0072B2",         
+  "Beverages" = "#009E73",      
+  "Entrees" = "#E69F00"            
+)
+
+nutrition_kids <- nutrition_all %>%
+  filter(Kids_Meal == 1) %>%
+  mutate(Food_Category_Reclass = case_when(
+    Food_Category %in% c("Burgers", "Salads", "Sandwiches", "Pizza", "Entrees") ~ "Entrees",
+    Food_Category %in% c("Beverages") ~ "Beverages",
+    Food_Category %in% c("Baked Goods", "Desserts") ~ "Desserts",
+    Food_Category %in% c("Appetizers & Sides", "Appetizers & sides", "Fried Potatoes", "Soup") ~ "Appetizers & Sides"
+    )) %>%
+  filter(!is.na(Food_Category_Reclass))
+
+create_pie_chart_avg <- function(data, nutrient, short_title, legend_title) {
+  summary_data <- data %>%
+    group_by(Food_Category_Reclass) %>%
+    summarise(Average = mean(.data[[nutrient]], na.rm = TRUE)) %>%
+    ungroup() %>%
+    mutate(Percent = Average / sum(Average) * 100)
+
+ggplot(summary_data, aes(x = "", y = Percent, fill = Food_Category_Reclass)) +
+  geom_col(width = 1, color = "white") +
+  coord_polar(theta = "y") +
+  labs(title = paste(short_title),
+       fill = legend_title) +
+  theme_void(base_size = 12) +
+    # Make individual plot titles smaller (size=10) and centered
+    theme(plot.title = element_text(size = 10, hjust = 0.5)) +
+  scale_fill_manual(values = category_colors)
+}
+
+pie_calories <- create_pie_chart_avg(nutrition_kids, "Calories", "Calories", "Food Category")
+pie_total_fat <- create_pie_chart_avg(nutrition_kids, "Saturated_Fat", "Saturated Fat", "Food Category")
+pie_sodium <- create_pie_chart_avg(nutrition_kids, "Sugar", "Sugar", "Food Category")
+pie_cholesterol <- create_pie_chart_avg(nutrition_kids, "Carbohydrates", "Carbs", "Food Category")
+
+pie_calories + pie_total_fat + pie_sodium + pie_cholesterol +
+  plot_annotation(
+    title = 'Average Nutrient Distribution for Kids Meals by Food Category',
+    theme = theme(plot.title = element_text(size = 15))
+  )
+```
+<br> These pie charts highlight how different components of kids’ meals contribute to overall nutritional density, revealing that beverages and dessert items that are not the main part of the meal account for a disproportionately large share of the unhealthiest nutrients. For sugar especially, beverages and desserts together dominate the chart, showing that the <b>majority of added sugars in kids’ meals come not from the entrée but from the drink and dessert</b> automatically included in the bundle. This imbalance underscores how kids’ meals can appear small and harmless while still delivering excessive amounts of sugar, saturated fat, and empty calories through the sides that accompany them. Kids may technically be ordering a meal centered around chicken nuggets, pasta, or a small burger, but the real nutritional impact often comes from the soda, lemonade, milkshake, cookie, or ice cream that comes packaged with the entrée.
+
+Research has shown that restructuring what defaults are offered to children,  such as replacing sugary beverages with water or milkm can significantly reduce overall sugar intake without compromising meal appeal (Centers for Disease Control and Prevention). These charts demonstrate that improving children’s nutrition is not only about changing entrées; it is about rethinking the add ons that quietly contribute the most to poor dietary outcomes.
+
+<h2 style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Into the Future:</h2>
+
+**<a href= https://mayamurray.shinyapps.io/ProjectShinyApp1/>Link to Shiny App</a><br>**
+
+![](/Users/mayamurray/Desktop/ShinyApp.png)
+
+The Cuisine Trend Predictor shows a steady, significant increase in the average predicted nutrient load across most major cuisine types over the coming years, suggesting that <b>nutritional density will worsen without intervention</b>. While fat and sodium in Casual Dining/Sit-Down restaurants show a slight negative trend, these venues already sit at the highest levels across nutrients, keeping them among the unhealthiest categories overall. Confidence bands are largest for Seafood/Steak/BBQ, reflecting greater year to year volatility in these cuisines. The steepest overall increases are seen in both Seafood/Steak/BBQ and Chicken/Sandwich/Subs, highlighting which categories are contributing most to the projected rise in unhealthy nutrient content. 
+
+The wide confidence intervals do demonstrate that even small, consistent policy changes could meaningfully alter these trajectories, potentially steering future trend lines downward. To effectively counteract the projected rise in unhealthy nutrient density across the fast food industry, system wide reforms are essential. Policies should focus on structural changes, beginning with the removal of unnecessary high calorie components, such as double patties, and reducing the reliance on frying for core meal items. Additionally, cutting portion sizes of high calorie sides and bundled meal combinations would be almost unnoticeable to the consumers eye, but make a real impact nutritionally. Equally important is reforming the beverage component by offering smaller, less sugar dense drinks. In addition, research indicates that policies such as taxes on sugary drinks can significantly reduce sugar consumption from beverages.
+
+<h2 style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Conclusion:</h2>
+
+This project illustrates how the fast food industry has gradually become more calorie dense, nutrient poor, and oversized over the past 14 years. This ultimately is contributing to broader public health concerns in the United States. A wide range of restaurants and cuisine types have seen increases in calories, fats, sugar, and portion sizes. Beverages, in particular, have grown larger and more sugar laden, amplifying the overall caloric impact of meals. Even children’s meals, often marketed as more balanced, frequently exceed recommended levels of sugar and unhealthy fats while lacking essential nutrients like protein and fiber.
+
+The trends documented here underscore that unhealthy changes are not limited to traditional fast food chains. Sit-down casual dining establishments can be just as nutritionally concerning, highlighting the pervasive nature of dietary risk factors. These findings demonstrate the need for industry wide reform. Policy interventions targeting portion sizes, high calorie add ons, cooking methods, and beverage options could meaningfully reduce the predicted rise in nutritional density and support better public health outcomes.
+
+Ultimately, this analysis reinforces that the problem of unhealthy fast food is structural rather than individual. Without comprehensive changes across menus and industry practices, Americans will continue to face diets that are increasingly energy dense but nutritionally imbalanced. These diets perpetuate the cycles of obesity, diet related illness, and health disparities. <span style="background-color: #FFFF99;">By acting now, policymakers, industry leaders, and consumers have an opportunity to reverse these trends and foster a food environment that supports healthier choices for all.</span> 
+
+<h2 style="font-size: 20px; font-weight: normal; margin-top: 20px; color: red;">Sources:</h2>
+
+Centers for Disease Control and Prevention (CDC). "Fast Food Consumption and Nutritional Trends Among U.S. Adults, 2007–2018." 
+National Center for Health Statistics Data Brief, no. 322, 2020, 
+<a href="http://www.cdc.gov/nchs/products/databriefs/db322.htm">www.cdc.gov/nchs/products/databriefs/db322.htm</a>.
+
+Cheapism. "The Healthiest Taco Bell Items with Calorie & Price Data." 2 Feb. 2023, 
+<a href="https://www.cheapism.com/healthy-taco-bell/">https://www.cheapism.com/healthy-taco-bell/</a>.
+
+Drewnowski, Adam, and Colin D. Rehm. "Energy and Nutrient Density of Fast Food Menu Items in the U.S. from 2012 to 2020." 
+*Nutrients*, vol. 14, no. 9, 2022, pp. 1–12, <span class="doi">doi:10.3390/nu14091853</span>.
+
+Dunford, Elizabeth K., et al. "Changes in the Energy and Sodium Content of Main Menu Items in U.S. Fast-Food Restaurants from 2010 to 2018." 
+*Preventing Chronic Disease*, vol. 15, 2018, pp. 1–9.
+
+*EurekAlert!* "Fast-Casual Restaurants Not Necessarily the Healthier Choice, Study Finds." 7 May 2016, 
+<a href="http://www.eurekalert.org/news-releases/610687">www.eurekalert.org/news-releases/610687</a>.
+
+FoodIndustry.Com. "The Top 50 Fast Food Chains in the U.S. (2024)." *FoodIndustry.Com*, 2024, 
+<a href="http://www.foodindustry.com/articles/the-top-50-fast-food-chains-in-the-u-s-2024/">www.foodindustry.com/articles/the-top-50-fast-food-chains-in-the-u-s-2024/</a>.
+
+Kroc, Ray, and Robert Anderson. *Grinding It Out: The Making of McDonald’s*. St. Martin’s Paperbacks, 1977.
+
+Miller, Victoria, et al. "Sugar‑Sweetened Beverage Intake and Risk of Obesity and Cardiometabolic Diseases in Longitudinal Studies: A Systematic Review and Meta‑Analysis with 1.5 Million Individuals." 
+*Clinical Nutrition*, vol. 41, no. 5, 2022, pp. 1119–1136. *PubMed*, 
+<a href="https://pubmed.ncbi.nlm.nih.gov/36184197/">https://pubmed.ncbi.nlm.nih.gov/36184197/</a>.
+
+New York City Department of Health and Mental Hygiene. *MenuStat*. 
+<a href="http://menustat.org">menustat.org</a>. Accessed 28 Nov. 2025.
+
+*New York Post*. "The Highest-Calorie Menu Items at Fast-Food Chains Revealed — Topping Out at Over 1,900." 11 June 2024, 
+<a href="https://nypost.com/2024/06/11/lifestyle/the-highest-calorie-menu-items-at-fast-food-chains-revealed-topping-out-at-1900/">https://nypost.com/2024/06/11/lifestyle/the-highest-calorie-menu-items-at-fast-food-chains-revealed-topping-out-at-1900/</a>.
+
+Schlosser, Eric. *Fast Food Nation: The Dark Side of the All-American Meal*. Houghton Mifflin, 2001.
+
+United States, Department of Health and Human Services. *Table E3.1.A4: Nutritional Goals for Each Age/Sex Group Used in Assessing Adequacy of USDA Food Patterns at Various Calorie Levels*. Office of Disease Prevention and Health Promotion, 2019, 
+<a href="https://odphp.health.gov/sites/default/files/2019-09/Appendix-E3-1-Table-A4.pdf">https://odphp.health.gov/sites/default/files/2019-09/Appendix-E3-1-Table-A4.pdf</a>.
+
+United States, Department of Health and Human Services, Centers for Disease Control and Prevention. *Strategies to Support Healthy Food and Beverage Choices in Schools*. CDC, 2020, 
+<a href="http://www.cdc.gov/school-nutrition/school-meals/marketing.html">www.cdc.gov/school-nutrition/school-meals/marketing.html</a>.
